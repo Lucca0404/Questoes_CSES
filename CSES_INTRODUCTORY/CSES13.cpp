@@ -41,7 +41,7 @@ void solve(){
             dp[i] = pot + dp[pot - (1 + k)];
             k++;
         }
-        
+
         if(k == pot){
             k = 0;
             exp++;
