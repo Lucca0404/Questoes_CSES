@@ -40,11 +40,15 @@ void solve(){
 
     SORT(C);
 
-    ll res = 1;
-
+    ll sum = 1;
     REP(i,0,n){
-            
+        if(C[i] > sum){
+            break;
+        }
+        sum += C[i];
     }
+
+    cout << sum << "\n";
 }
 
 int main(){

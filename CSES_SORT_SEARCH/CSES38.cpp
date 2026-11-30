@@ -15,14 +15,14 @@ using namespace std;
 #define EXP2(b,e) ((b) << (e))
 #define LOWER(v,k) lower_bound(v.begin(), v.end(), k)
 #define UPPER(v,k) upper_bound(v.begin(), v.end(), k)
+#define DBG(a) cout << #a << " " << a << "\n"
 
 typedef pair<int,int> ii;
 typedef long long int ll;
 typedef unsigned long long int ull;
 typedef vector<int> vi;
 typedef vector<ii> vii;
-
-// (int) 'a' = 97, (int) 'A' = 45
+typedef vector<ll> vll;
 
 void solve(){
 
