@@ -36,20 +36,53 @@ void solve(){
 
     REP(i,0,n) cin >> A[i];
 
+    vector<pair<bool, int>> apareceu(n+1,MP(false, 0));
+
+    apareceu[0] = MP(true, INF);
+
+    ll cont = 1;
+    REP(i,0,n){
+        if(!apareceu[A[i]-1].F){
+            cont++;
+        }
+        apareceu[A[i]] = MP(true, i+1);
+    }
+
     while(m > 0){
+
+        m--;
 
         int a, b;
 
         cin >> a >> b;
 
-        
+        if(apareceu[A[a-1]-1].S <= b){
+            cont--;
+        }
+        else{
+            cont++;
+        }
+
+        apareceu[A[a-1]].S = b;
+
+        if(apareceu[A[b-1]-1].S <= a){
+            cont--;
+        }
+        else if (A[b-1] != 1){
+            cont++;
+        }
+
+        apareceu[A[b-1]].S = a;
+
+        swap(A[a-1], A[b-1]);
+
+        cout << cont << "\n";
     }
 }
 
 int main(){
 
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    //ios::sync_with_stdio(false); cin.tie(nullptr);
 
     solve();
 

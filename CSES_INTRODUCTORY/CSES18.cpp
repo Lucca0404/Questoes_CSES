@@ -34,20 +34,54 @@ void solve(){
 
         cin >> n >> a >> b;
 
-        if(a + b > n || ((a == 0 || b == 0) && (a + b != n && a + b != 0))){
-            cout << "NO\n";
+        if(a + b > n || (a != b && min(a,b) == 0)){
+            cout << "NO\n"; 
             continue;
-        }
+        } 
 
         cout << "YES\n";
+
+        vi resA;
+        vi resB;
+
+        REP(i,1,n+1) resB.PB(i);
+
+        REP(i,1,n - (a + b) + 1){
+            resA.PB(i);
+        }
+
+        int inda = n - a + 1;
+
+        int i = a;
+        while(i > 0){
+                resA.PB(inda);
+                i--;
+                inda++;
+        }
+
+        inda = n - (a + b) + 1;
+
+        i = b;
+        while(i > 0){
+                resA.PB(inda);
+                i--;
+                inda++;
+        }
+
+        REP(i,0,n) cout << resA[i] << " ";
+
+        cout << "\n";
+
+        REP(i,0,n) cout << resB[i] << " ";
+
+        cout << "\n";
 
     }
 }
 
 int main(){
 
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    ios::sync_with_stdio(false); cin.tie(nullptr);
 
     solve();
 
