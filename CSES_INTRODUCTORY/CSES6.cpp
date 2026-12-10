@@ -23,7 +23,6 @@ int main(){
         n--;
         cin >> a >> b;
 
-        int eixo;
         long long int maior;
 
         maior = max(a,b);

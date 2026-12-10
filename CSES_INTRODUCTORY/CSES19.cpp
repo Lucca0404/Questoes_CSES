@@ -28,14 +28,33 @@ typedef vector<ll> vll;
 
 void solve(){
 
-    int t;
+    int n;
 
-    cin >> t;
+    cin >> n;
 
-    while(t > 0){
-        t--;
+    vector<vll> nums(n, vll(n, -1));
 
+    nums[0][0] = 0;
+
+    REP(k,2,n+1){
+        REP(i,0,k){
+            REP(j,0,k){
+                if(i == 0){
+                    nums[i][j] = j;
+                }
+                if(j == 0){
+                    nums[i][j] = i;
+                }
+                if(i == j){
+                    num[i][j] = 0;
+                }
+            }
+        }
     }
+
+    
+    
+
 }
 
 int main(){
