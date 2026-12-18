@@ -26,7 +26,54 @@ const int MOD = 1000000007;
 const ll LINF = 0x3f3f3f3f3f3f3f3fLL;
 const double EPS = 1e-9;
 
+const int MAX = 100001;
+
+int n, m;
+
+vector<vi> grafo(MAX);
+vi visitados(MAX);
+
+void dfs(int s){
+
+    visitados[s] = 1;
+
+    for(auto v : grafo[s]){
+
+        if(!visitados[v]){
+            dfs(v);
+        }
+
+    }
+
+}
+
 void solve(){
+
+    cin >> n >> m;
+
+    int a, b;
+    while(m--){
+        cin >> a >>b;
+        a--, b--;
+        grafo[a].PB(b);
+        grafo[b].PB(a);
+    }
+
+    int res = 0;
+    vii arestas;
+    dfs(0);
+    REP(i,0,n){
+        if(!visitados[i]){
+            res++;
+            arestas.PB(MP(1,i+1));
+            dfs(i);
+        }
+    }
+    
+    cout << res << "\n";
+    for(auto a : arestas){
+        cout << a.F << " " << a.S << "\n";
+    }
 
 }
 
