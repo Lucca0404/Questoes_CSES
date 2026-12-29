@@ -34,23 +34,27 @@ void solve(){
 
      vi A(n);
 
-     vll dp(x+1);
+     vector<vi> dp(n+1, vi(x+1));
 
      REP(i,0,n) {
         cin >> A[i];
     }
 
-    dp[0] = 0;
-
-     REP(i,1,x+1){
-        REP(j,0,n){
-            if(i - A[j]){
-                
+     REP(i,0,n+1){
+        REP(j,0,x+1){
+            if(j == 0){
+                dp[i][j] = 1;
+            }
+            else{
+                if(i > 0) dp[i][j] += dp[i-1][j];
+                dp[i][j] %= MOD;
+                if(j - A[i-1] >= 0) dp[i][j] += dp[i][j - A[i-1]];
+                dp[i][j] %= MOD;
             }
         }
      }
 
-     cout << dp[x] << "\n";
+     cout << dp[n][x] << "\n";
 
 }
 

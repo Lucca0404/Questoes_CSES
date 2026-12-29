@@ -28,52 +28,32 @@ const double EPS = 1e-9;
 
 void solve(){
 
-    int n;
+    int n, x;
 
-    cin >> n;
+    cin >> n >> x;
 
-    int grid[n][n];
+    vi A(n);
+    vi B(n);
 
-    char c;
-    REP(i,0,n){
-        REP(j,0,n){
-            cin >> c;
-            if(c == '*'){
-                grid[i][j] = 0;
+    REP(i,0,n) cin >> A[i];
+
+    REP(i,0,n) cin >> B[i];
+
+    vector<vi> dp(n+1, vi(x+1));
+
+    REP(i,0,n+1){
+        REP(j,0,x+1){
+            if(i == 0 || j == 0){
+                dp[i][j] = 0;
             }
             else{
-                grid[i][j] = -1;
+                if(j - A[i-1] >= 0)dp[i][j] = max(dp[i-1][j], dp[i-1][j - A[i-1]] + B[i-1]);
+                else dp[i][j] = dp[i-1][j];
             }
         }
     }
 
-    vector<vll> dp(n,vll(n));
-
-    if(grid[0][0] == 0){
-        cout << 0 << "\n";
-        return;
-    }
-    else{
-        dp[0][0] = 1;
-    }
-
-    REP(i,0,n){
-        REP(j,0,n){
-            if(grid[i][j] != 0 && (i != 0 || j != 0)){
-                if(i == 0){
-                    dp[i][j] = dp[i][j-1];
-                }
-                else if(j == 0){
-                    dp[i][j] = dp[i-1][j];
-                }
-                else{
-                    dp[i][j] = (dp[i-1][j] + dp[i][j-1]) % MOD;
-                }
-            }
-        }
-    }
-
-    cout << dp[n-1][n-1] << "\n";
+    cout << dp[n][x] << "\n";
 
 }
 

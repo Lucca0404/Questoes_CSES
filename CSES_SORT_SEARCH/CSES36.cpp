@@ -36,48 +36,51 @@ void solve(){
 
     REP(i,0,n) cin >> A[i];
 
-    vector<pair<bool, int>> apareceu(n+1,MP(false, 0));
+    vector<pair<bool,int>> achou(n+1);
 
-    apareceu[0] = MP(true, INF);
+    achou[0] = MP(true,-1);
 
-    ll cont = 1;
+    int cont = 1;
     REP(i,0,n){
-        if(!apareceu[A[i]-1].F){
+        if(!achou[A[i]-1].F){
             cont++;
         }
-        apareceu[A[i]] = MP(true, i+1);
+        achou[A[i]] = MP(true,i);
     }
 
-    while(m > 0){
+    cout << cont << "\n";
 
-        m--;
+    while(m--){
 
         int a, b;
 
-        cin >> a >> b;
+        cin >> a >> b; a--, b--;
 
-        if(apareceu[A[a-1]-1].S <= b){
-            cont--;
-        }
-        else{
+        int ind1 = achou[A[a]-1].S, ind2 = achou[A[b]-1].S;
+
+        DBG(ind1);
+        DBG(ind2);
+
+        if(ind1 < a && ind1 > b){
             cont++;
         }
-
-        apareceu[A[a-1]].S = b;
-
-        if(apareceu[A[b-1]-1].S <= a){
+        else if(ind1 > a && ind1 < b){
             cont--;
         }
-        else if (A[b-1] != 1){
+
+        if(ind2 < b && ind2 > a){
             cont++;
         }
+        else if(ind2 > b && ind2 < a){
+            cont--;
+        }
 
-        apareceu[A[b-1]].S = a;
-
-        swap(A[a-1], A[b-1]);
+        swap(A[a],A[b]);
 
         cout << cont << "\n";
+
     }
+
 }
 
 int main(){

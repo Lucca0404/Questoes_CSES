@@ -33,29 +33,23 @@ void solve(){
 
     cin >> n;
 
-    vi S(n);
+    vi A(n);
 
-    REP(i,0,n) cin >> S[i];
+    REP(i,0,n) cin >> A[i];
 
-    unordered_map<int,int> inds;
-    int i = 0;
+    set<int> s;
 
-    ll cont = 0;
-    ll best = 0;
-    while(i < n){
-        if(i > 0 && S[i] == S[i-1]){
-            cont = 1;
-        }
-        else if(inds.count(S[i]) == 0){
-            inds[S[i]] = cont;
+    int l = 0, r = 0;
+    int best = 1;
+    while(r < n){
+        if(s.insert(A[r]).S){
+            r++;
         }
         else{
-            cont -= inds[S[i]];
-            inds.clear();
+            s.erase(A[l]);
+            l++;
         }
-        cont++;
-        best = max(best,cont);
-        i++;
+        best = max(best,(int) s.size());
     }
 
     cout << best << "\n";

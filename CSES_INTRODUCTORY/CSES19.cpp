@@ -26,34 +26,48 @@ typedef vector<ii> vii;
 typedef vector<ll> vll;
 //typedef tree<int,null_type,less<int>,rb_tree_tag,tree_order_statistics_node_update> indexed_set;
 
-void solve(){
+const int MAX = 110;
+const int MAX_NUMS = 100010;
 
-    int n;
+int n;
+
+int grid[MAX][MAX];
+int visto[MAX_NUMS];
+
+void solve(){
 
     cin >> n;
 
-    vector<vll> nums(n, vll(n, -1));
+    REP(i,0,n){
+        REP(j,0,n){
 
-    nums[0][0] = 0;
+            memset(visto,0,sizeof(visto));
 
-    REP(k,2,n+1){
-        REP(i,0,k){
-            REP(j,0,k){
-                if(i == 0){
-                    nums[i][j] = j;
-                }
-                if(j == 0){
-                    nums[i][j] = i;
-                }
-                if(i == j){
-                    num[i][j] = 0;
-                }
+            int r = 0, c = 0;
+            while(r < i || c < j){
+                
+                if(c < n) visto[grid[i][c]] = 1;
+                if(r < n) visto[grid[r][j]] = 1;
+                r++;
+                c++;
             }
+
+            int ind = 0;
+            while(visto[ind]){
+                ind++;
+            }
+
+            grid[i][j] = ind;
+
         }
     }
 
-    
-    
+    REP(i,0,n){
+        REP(j,0,n){
+            cout << grid[i][j] << " ";
+        }
+        cout << "\n";
+    }
 
 }
 

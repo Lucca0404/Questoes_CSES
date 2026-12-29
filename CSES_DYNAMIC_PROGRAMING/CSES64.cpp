@@ -35,13 +35,17 @@ void solve(){
 
     dp[0] = 0;
 
-    REP(i,1,10){
-        dp[i] = 1;
+    REP(i,1,n+1){
+        int aux = i;
+        int maxi = 0;
+        while(aux != 0){
+            maxi = max(maxi, aux % 10);
+            aux /= 10;
+        }
+        dp[i] = dp[i - maxi] + 1;
     }
 
-    REP(i,10,n){
-        
-    }
+    cout << dp[n] << "\n";
 }
 
 int main(){
